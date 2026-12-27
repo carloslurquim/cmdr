@@ -9,7 +9,7 @@ normally, resolve by name or alias when needed.
 | Distribution | `cmdr-registry` |
 | Runtime dependencies | None |
 | State | Thread-safe, deterministic |
-| Release | 1.1.2 |
+| Release | 1.1.3 |
 
 ## Install
 

@@ -20,7 +20,7 @@ from cmdr.introspection import ParameterInfo
 from cmdr.metadata import CommandMetadata
 from cmdr.registry import Registry, get_global_registry
 
-__version__ = "1.1.2"
+__version__ = "1.1.3"
 
 __all__ = [
     "CmdrError",

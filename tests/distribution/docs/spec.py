@@ -29,3 +29,20 @@ def check_links_are_rewritten(tmp_path: Path) -> None:
     html = (tmp_path / "index.html").read_text(encoding="utf-8")
     assert 'href="quickstart.html"' in html
     assert ".mdx" not in html
+
+
+def check_docs_shell(tmp_path: Path) -> None:
+    build_site(tmp_path)
+    html = (tmp_path / "index.html").read_text(encoding="utf-8")
+    assert 'class="topbar"' in html
+    assert 'class="hero"' in html
+    assert 'class="card"' in html
+    assert 'class="nav-group"' in html
+    assert "<svg" in html
+    assert 'aria-label="Repository"' in html
+
+
+def check_sections_and_icons() -> None:
+    pages = load_pages()
+    assert {page.section for page in pages} >= {"Overview", "Reference", "Guides"}
+    assert all(page.icon for page in pages)
