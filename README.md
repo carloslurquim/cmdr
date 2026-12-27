@@ -9,7 +9,7 @@ normally, resolve by name or alias when needed.
 | Distribution | `cmdr-registry` |
 | Runtime dependencies | None |
 | State | Thread-safe, deterministic |
-| Release | 1.1.1 |
+| Release | 1.1.2 |
 
 ## Install
 
@@ -89,16 +89,17 @@ uv run ruff format src tests examples
 uv run pytest --cov --cov-report=term-missing
 ```
 
-## Publish
+## Docs
 
-Set `PYPI_TOKEN` to a PyPI API token scoped to `cmdr-registry`, then run:
+Guides and API reference: [carloslurquim.github.io/cmdr](https://carloslurquim.github.io/cmdr/).
+
+Add an `.mdx` file under `docs/` with `title`, `description`, and `order`
+frontmatter. The site, navigation, search index, and GitHub Pages deployment
+are generated automatically.
 
 ```bash
-python3 scripts/publish_pypi.py
+uv run python tools/build_docs.py
 ```
-
-The "Publish to PyPI" workflow runs the same script with the repository
-secret `PYPI_TOKEN`.
 
 ## License
 

@@ -39,12 +39,12 @@ class Registry:
       the lock is held.
     """
 
-    __slots__ = ("_aliases", "_commands", "_lock")
+    __slots__ = ("_commands", "_lock", "_resolved")
 
     def __init__(self) -> None:
         """Initialize an empty registry."""
         self._commands: dict[str, AnyCommand] = {}
-        self._aliases: dict[str, str] = {}
+        self._resolved: dict[str, AnyCommand] = {}
         self._lock = threading.RLock()
 
     def __len__(self) -> int:
@@ -55,7 +55,7 @@ class Registry:
     def __contains__(self, name: str) -> bool:
         """Return whether ``name`` resolves to a command, directly or by alias."""
         with self._lock:
-            return name in self._commands or name in self._aliases
+            return name in self._resolved
 
     def __iter__(self) -> Iterator[str]:
         """Iterate primary command names in registration order (a snapshot)."""
@@ -67,11 +67,9 @@ class Registry:
             count = len(self._commands)
         return f"Registry(commands={count})"
 
-    def _primary_name_locked(self, name: str) -> str | None:
-        """Resolve a name or alias to its primary name. Caller holds the lock."""
-        if name in self._commands:
-            return name
-        return self._aliases.get(name)
+    def _resolve_locked(self, name: str) -> AnyCommand | None:
+        """Resolve a name or alias in one lookup. Caller holds the lock."""
+        return self._resolved.get(name)
 
     def register(self, command: Command[P, R]) -> Command[P, R]:
         """Register ``command`` under its primary name and aliases.
@@ -82,16 +80,17 @@ class Registry:
         """
         _require_command(command)
         with self._lock:
-            for candidate in command.metadata.all_names:
-                existing = self._primary_name_locked(candidate)
+            names = command.metadata.all_names
+            for candidate in names:
+                existing = self._resolve_locked(candidate)
                 if existing is not None:
                     raise CommandAlreadyRegisteredError(
                         f"Command name or alias {candidate!r} is already "
-                        f"registered by command {existing!r}."
+                        f"registered by command {existing.name!r}."
                     )
             self._commands[command.name] = command
-            for alias in command.metadata.aliases:
-                self._aliases[alias] = command.name
+            for candidate in names:
+                self._resolved[candidate] = command
         return command
 
     def unregister(self, name: str) -> AnyCommand:
@@ -102,12 +101,13 @@ class Registry:
         ``name`` does not resolve to a registered command.
         """
         with self._lock:
-            primary = self._primary_name_locked(name)
-            if primary is None:
+            command = self._resolve_locked(name)
+            if command is None:
                 raise CommandNotFoundError(f"Command {name!r} is not registered.")
-            command = self._commands.pop(primary)
-            for alias in command.metadata.aliases:
-                self._aliases.pop(alias, None)
+            names = command.metadata.all_names
+            del self._commands[command.name]
+            for candidate in names:
+                del self._resolved[candidate]
         return command
 
     def get(self, name: str) -> AnyCommand:
@@ -118,10 +118,10 @@ class Registry:
         call it directly when its static type matters.
         """
         with self._lock:
-            primary = self._primary_name_locked(name)
-            if primary is None:
+            command = self._resolve_locked(name)
+            if command is None:
                 raise CommandNotFoundError(f"Command {name!r} is not registered.")
-            return self._commands[primary]
+            return command
 
     def names(self) -> tuple[str, ...]:
         """Return primary command names in registration order."""
@@ -137,7 +137,7 @@ class Registry:
         """Remove all registered commands and aliases."""
         with self._lock:
             self._commands.clear()
-            self._aliases.clear()
+            self._resolved.clear()
 
     def create_command(
         self,

@@ -5,6 +5,19 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.1.2] - 2026-12-27
+
+### Added
+
+- Generated, framework-free documentation site in `site/` from MDX files in
+  `docs/`, with automatic navigation, filtering, TOC, and GitHub Pages workflow.
+- `tools/build_docs.py` validates links and builds deterministic output.
+
+### Changed
+
+- Registry resolution now uses one dictionary lookup for names and aliases.
+- README focuses on usage and links to the generated documentation.
+
 ## [1.1.1] - 2026-12-27
 
 ### Added

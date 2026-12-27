@@ -61,3 +61,6 @@ jobs:
 
       - name: Validate distributions
         run: uvx twine check dist/*
+
+      - name: Check generated docs
+        run: uv run python tools/build_docs.py
