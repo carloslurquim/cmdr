@@ -6,15 +6,18 @@ normally, resolve by name or alias when needed.
 | Item | Value |
 | --- | --- |
 | Python | 3.12+ |
+| Distribution | `cmdr-registry` |
 | Runtime dependencies | None |
 | State | Thread-safe, deterministic |
-| Release | 1.1.0 |
+| Release | 1.1.1 |
 
 ## Install
 
 ```bash
-pip install .
+pip install cmdr-registry
 ```
+
+The distribution installs the `cmdr` module; imports stay unchanged.
 
 ## Use
 
@@ -85,6 +88,17 @@ uv run ruff check --fix src tests examples
 uv run ruff format src tests examples
 uv run pytest --cov --cov-report=term-missing
 ```
+
+## Publish
+
+Set `PYPI_TOKEN` to a PyPI API token scoped to `cmdr-registry`, then run:
+
+```bash
+python3 scripts/publish_pypi.py
+```
+
+The "Publish to PyPI" workflow runs the same script with the repository
+secret `PYPI_TOKEN`.
 
 ## License
 

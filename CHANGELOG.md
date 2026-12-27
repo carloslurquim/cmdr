@@ -5,6 +5,19 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.1.1] - 2026-12-27
+
+### Added
+
+- `scripts/publish_pypi.py` builds, validates, and uploads both distributions
+  with a single `PYPI_TOKEN`; the "Publish to PyPI" workflow uses it.
+- Distribution URL and PyPI install instructions.
+
+### Changed
+
+- The distribution is named `cmdr-registry` because `cmdr` is already taken
+  on PyPI. The import module remains `cmdr`, so user code does not change.
+
 ## [1.1.0] - 2026-12-27
 
 ### Added

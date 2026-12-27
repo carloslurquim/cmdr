@@ -3,8 +3,8 @@ requires = ["uv_build>=0.14.0,<0.15.0"]
 build-backend = "uv_build"
 
 [project]
-name = "cmdr"
-version = "1.1.0"
+name = "cmdr-registry"
+version = "1.1.1"
 description = "Fast, strictly typed command registry for Python functions"
 readme = "README.md"
 license = "MIT"
@@ -16,6 +16,7 @@ dependencies = []
 Homepage = "https://github.com/carloslurquim/cmdr"
 Repository = "https://github.com/carloslurquim/cmdr"
 Issues = "https://github.com/carloslurquim/cmdr/issues"
+PyPI = "https://pypi.org/project/cmdr-registry/"
 
 [dependency-groups]
 dev = [
@@ -28,7 +29,8 @@ dev = [
 ]
 
 [tool.pyright]
-include = ["src", "tests", "examples"]
+include = ["src", "tests", "examples", "scripts"]
+extraPaths = ["src", ".", "scripts"]
 pythonVersion = "3.12"
 typeCheckingMode = "strict"
 
@@ -55,7 +57,7 @@ quote-style = "double"
 testpaths = ["tests"]
 python_files = ["spec.py"]
 python_functions = ["test_*", "check_*"]
-pythonpath = ["src", "."]
+pythonpath = ["src", ".", "scripts"]
 addopts = ["--strict-markers", "-ra"]
 
 [tool.coverage.run]
@@ -67,4 +69,5 @@ show_missing = true
 fail_under = 95
 
 [tool.uv.build-backend]
-source-include = ["tests/**", "examples/**"]
+module-name = "cmdr"
+source-include = ["tests/**", "examples/**", "scripts/**"]

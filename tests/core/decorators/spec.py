@@ -4,8 +4,10 @@ from __future__ import annotations
 
 import asyncio
 import inspect
+import tomllib
 from collections.abc import Callable
 from functools import partial
+from pathlib import Path
 from typing import cast
 
 import pytest
@@ -211,4 +213,6 @@ def test_public_api_exports() -> None:
     assert set(cmdr.__all__) == expected
     for name in expected:
         assert hasattr(cmdr, name)
-    assert cmdr.__version__ == "1.1.0"
+    root = Path(__file__).resolve().parents[3]
+    with (root / "pyproject.toml").open("rb") as stream:
+        assert cmdr.__version__ == tomllib.load(stream)["project"]["version"]
