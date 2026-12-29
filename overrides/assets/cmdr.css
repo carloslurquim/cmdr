@@ -1,0 +1,16 @@
+:root {
+  --md-default-fg-color--light: #52606d;
+  --md-primary-fg-color: #0f766e;
+  --md-accent-fg-color: #0f766e;
+}
+.md-header__inner { gap: .4rem; }
+.md-header__title { font-weight: 600; letter-spacing: -.01em; }
+.md-main__inner { padding-top: 1.8rem; }
+.md-typeset { font-size: .86rem; line-height: 1.7; }
+.md-typeset h1 { font-weight: 700; letter-spacing: -.03em; }
+.md-typeset h2 { margin-top: 2.4rem; font-weight: 650; }
+.md-typeset a { text-decoration-thickness: 1px; text-underline-offset: .18em; }
+.md-typeset table:not([class]) th { color: var(--md-primary-fg-color); }
+.md-typeset pre { border: 1px solid #263238; border-radius: .5rem; }
+.md-nav__link--active { font-weight: 650; }
+.md-footer__inner { border-top: 1px solid var(--md-default-fg-color--lightest); }

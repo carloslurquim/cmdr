@@ -1,17 +1,11 @@
----
-title: Quick start
-description: Register, resolve and invoke commands in a few lines.
-order: 2
-section: Getting started
-icon: rocket
----
-
 # Quick start
+
+`cmdr` registers ordinary functions without changing how you call them.
 
 ## Global registry
 
-`@define` registers a command in the global registry and returns a `Command`
-that still behaves like the original function.
+`@define` registers a command globally and returns a `Command` that still
+behaves like the original function.
 
 ```python
 from cmdr import define, get_command, unregister_command
@@ -48,8 +42,8 @@ assert registry.get("add") is registry.get("sum")
 
 ## Build without registering
 
-`build_command` creates an introspectable command without putting it in a
-registry.
+`build_command` creates an introspectable command without adding it to a
+registry. Register it later with `registry.register(command)`.
 
 ```python
 from cmdr import build_command
@@ -68,6 +62,7 @@ Async functions keep their coroutine contract. Awaiting is your job.
 
 ```python
 import asyncio
+
 from cmdr import Registry
 
 registry = Registry()
@@ -78,3 +73,9 @@ async def fetch(value: int) -> int:
 
 assert asyncio.run(registry.invoke("fetch", value=41)) == 42
 ```
+
+## Validation
+
+Names and aliases start with a letter or underscore and contain only letters,
+digits, underscores, and hyphens. A duplicate name or alias is an error;
+`cmdr` never overwrites an existing command.

@@ -1,11 +1,3 @@
----
-title: Performance
-description: What cmdr optimizes and what stays predictable.
-order: 6
-section: Reference
-icon: gauge
----
-
 # Performance
 
 `cmdr` keeps the hot path small: a command call is one direct function call,
@@ -26,8 +18,8 @@ on the command.
 
 ## Threading
 
-Shared registry state is guarded by an `RLock`. Snapshots are taken under
-the lock, and user functions are never invoked while it is held.
+Shared registry state is guarded by an `RLock`. Snapshots are taken under the
+lock, and user functions are never invoked while it is held.
 
 ```python
 from cmdr import Registry

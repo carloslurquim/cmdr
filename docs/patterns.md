@@ -1,12 +1,7 @@
----
-title: Patterns
-description: Practical ways to use registries in an application.
-order: 4
-section: Guides
-icon: layers
----
-
 # Patterns
+
+`cmdr` is a registry, not a terminal parser or an execution policy engine.
+Your application owns parsing, permissions, and confirmation steps.
 
 ## Dynamic dispatch
 
@@ -28,8 +23,7 @@ is an explicit error.
 
 ## Plugin-style modules
 
-Each module can own a `Registry` instance and expose it without touching the
-global registry.
+Each module can own a `Registry` instance without touching the global one.
 
 ```python
 from cmdr import Registry
@@ -57,7 +51,7 @@ visible = build_command(
 )
 hidden = build_command(lambda: 2, name="hidden", hidden=True)
 
-assert [c.name for c in (visible, hidden) if not c.hidden] == ["visible"]
+assert [command.name for command in (visible, hidden) if not command.hidden] == ["visible"]
 ```
 
 ## Error boundaries

@@ -1,48 +1,68 @@
-"""Checks for the generated documentation site."""
+"""Checks for the Markdown documentation sources and MkDocs configuration."""
 
 from __future__ import annotations
 
+import re
 from pathlib import Path
 
-from tools.build_docs import build_site, load_pages, parse_page
+ROOT = Path(__file__).resolve().parents[3]
+DOCS = ROOT / "docs"
+CONFIG = ROOT / "mkdocs.yml"
 
 
-def check_frontmatter_and_order() -> None:
-    pages = load_pages()
-    assert [page.order for page in pages] == sorted(page.order for page in pages)
-    assert all(page.title and page.description for page in pages)
-    assert parse_page(Path("docs/index.mdx")).filename == "index.html"
-
-
-def check_build_is_complete(tmp_path: Path) -> None:
-    pages = build_site(tmp_path)
+def check_pages_are_plain_markdown() -> None:
+    pages = sorted(DOCS.glob("*.md"))
+    names = {page.stem for page in pages}
+    assert names == {
+        "api",
+        "experimental",
+        "index",
+        "performance",
+        "patterns",
+        "quickstart",
+    }
+    assert not list(DOCS.glob("*.mdx"))
     for page in pages:
-        assert (tmp_path / page.filename).is_file()
-    assert (tmp_path / "assets" / "docs.css").is_file()
-    assert (tmp_path / "assets" / "docs.js").is_file()
-    assert (tmp_path / ".nojekyll").is_file()
-    assert (tmp_path / "index.html").is_file()
+        assert not page.read_text(encoding="utf-8").startswith("---\n")
 
 
-def check_links_are_rewritten(tmp_path: Path) -> None:
-    build_site(tmp_path)
-    html = (tmp_path / "index.html").read_text(encoding="utf-8")
-    assert 'href="quickstart.html"' in html
-    assert ".mdx" not in html
+def check_internal_links_resolve() -> None:
+    for page in DOCS.glob("*.md"):
+        text = page.read_text(encoding="utf-8")
+        for target in re.findall(r"\[[^\]]+\]\(([^)]+)\)", text):
+            if target.startswith(("http://", "https://", "mailto:", "#")):
+                continue
+            path = target.split("#", 1)[0]
+            if path:
+                assert (DOCS / path).is_file(), f"{page.name}: broken link {target}"
 
 
-def check_docs_shell(tmp_path: Path) -> None:
-    build_site(tmp_path)
-    html = (tmp_path / "index.html").read_text(encoding="utf-8")
-    assert 'class="topbar"' in html
-    assert 'class="hero"' in html
-    assert 'class="card"' in html
-    assert 'class="nav-group"' in html
-    assert "<svg" in html
-    assert 'aria-label="Repository"' in html
+def check_mkdocs_config_matches_pages() -> None:
+    config = CONFIG.read_text(encoding="utf-8")
+    assert "name: material" in config
+    assert "- search" in config
+    nav_targets = re.findall(r":\s+(\S+\.md)\s*$", config, flags=re.MULTILINE)
+    assert nav_targets
+    assert all((DOCS / target).is_file() for target in nav_targets)
+    assert set(nav_targets) == {page.name for page in DOCS.glob("*.md")}
 
 
-def check_sections_and_icons() -> None:
-    pages = load_pages()
-    assert {page.section for page in pages} >= {"Overview", "Reference", "Guides"}
-    assert all(page.icon for page in pages)
+def check_no_legacy_generator_references() -> None:
+    for path in (ROOT / "README.md", ROOT / "pyproject.toml", CONFIG):
+        assert "build_docs" not in path.read_text(encoding="utf-8")
+
+
+def check_custom_icons_are_wired() -> None:
+    config = CONFIG.read_text(encoding="utf-8")
+    assert "custom_dir: overrides" in config
+    icons = ROOT / "overrides" / ".icons" / "custom"
+    assert {path.stem for path in icons.glob("*.svg")} >= {
+        "github",
+        "menu",
+        "moon",
+        "search",
+        "sun",
+        "terminal",
+    }
+    for path in icons.glob("*.svg"):
+        assert 'stroke="currentColor"' in path.read_text(encoding="utf-8")

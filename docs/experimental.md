@@ -1,15 +1,7 @@
----
-title: Experimental
-description: Opt-in helpers that may change between releases.
-order: 5
-section: Integrations
-icon: flask
----
-
 # Experimental integrations
 
 Helpers in `cmdr.experimental` are dependency-free and opt-in. Their API may
-change; keep core code independent of them.
+change between releases; keep core code independent of them.
 
 | Helper | Role |
 | --- | --- |
@@ -40,10 +32,11 @@ JSON-serializable.
 
 ```python
 import logging
+
 from cmdr.experimental import LoggedRegistry
 
 registry = LoggedRegistry(logging.getLogger("commands"))
 ```
 
-`LoggedRegistry` inherits every `Registry` method and logs both successes
-and failures through the standard library `logging` module.
+`LoggedRegistry` inherits every `Registry` method and logs both successes and
+failures through the standard library `logging` module.

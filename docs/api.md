@@ -1,11 +1,3 @@
----
-title: API reference
-description: The complete public surface of cmdr.
-order: 3
-section: Reference
-icon: code
----
-
 # API reference
 
 Everything below is exported from `cmdr`.
@@ -19,9 +11,9 @@ Everything below is exported from `cmdr`.
 | `get_command`, `unregister_command` | Global lookup helpers. |
 | `CmdrError` hierarchy | Public errors. |
 
-## `define`
+## `@define`
 
-`@define` and `@command` support bare and parameterized use:
+`@define` and `@command` support bare and parameterized use.
 
 ```python
 from cmdr import define
@@ -35,14 +27,12 @@ def greet(name: str) -> str:
     return f"Hello, {name}!"
 ```
 
-Supported metadata is `name`, `description`, `aliases`, `tags`, `group`,
-`hidden`, and `deprecated`.
+Metadata: `name`, `description`, `aliases`, `tags`, `group`, `hidden`, and
+`deprecated`.
 
 ## `Registry`
 
-`Registry` stores commands by primary name and alias. Names are
-case-sensitive. Duplicates raise `CommandAlreadyRegisteredError`; nothing is
-overwritten. User exceptions propagate unchanged.
+`Registry` resolves primary names and aliases. Names are case-sensitive.
 
 | Method | Role |
 | --- | --- |
@@ -54,6 +44,10 @@ overwritten. User exceptions propagate unchanged.
 | `unregister(name)` | Remove a command and its aliases. |
 | `names()`, `list()` | Immutable snapshots in registration order. |
 | `clear()` | Remove every command. |
+
+`invoke` delegates argument validation to the original callable, so a missing
+or unexpected keyword raises `TypeError`. Exceptions from your function
+propagate unchanged. For an async function, `invoke` returns its coroutine.
 
 ## `Command`
 

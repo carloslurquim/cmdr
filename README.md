@@ -178,12 +178,14 @@ More in [examples](examples/README.md).
 
 Guides and API reference: [carloslurquim.github.io/cmdr](https://carloslurquim.github.io/cmdr/).
 
-Add an `.mdx` file under `docs/` with `title`, `description`, and `order`
-frontmatter. The site, navigation, search index, and GitHub Pages deployment
-are generated automatically.
+The site uses MkDocs Material. Pages are plain Markdown under `docs/` and the
+navigation lives in `mkdocs.yml`. GitHub Pages deploys the strict build from
+`.github/workflows/docs.yml`.
 
 ```bash
-uv run python tools/build_docs.py
+uv sync --group dev
+uv run mkdocs serve
+uv run mkdocs build --strict --site-dir site
 ```
 
 ## Develop

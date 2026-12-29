@@ -1,0 +1,70 @@
+site_name: cmdr
+site_description: A small, typed command registry for Python functions
+site_url: https://carloslurquim.github.io/cmdr/
+repo_url: https://github.com/carloslurquim/cmdr
+edit_uri: edit/main/docs/
+
+theme:
+  name: material
+  custom_dir: overrides
+  logo: assets/cmdr-mark.svg
+  favicon: assets/cmdr-mark.svg
+  features:
+    - navigation.top
+    - content.code.copy
+    - search.suggest
+    - search.highlight
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: teal
+      accent: teal
+      toggle:
+        icon: custom/sun
+        name: Switch to dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: teal
+      accent: teal
+      toggle:
+        icon: custom/moon
+        name: Switch to light mode
+  icon:
+    menu: custom/menu
+    search: custom/search
+    previous: custom/arrow-left
+    close: custom/close
+    share: custom/link
+    repo: custom/github
+    logo: custom/terminal
+    edit: custom/pencil
+    view: custom/external
+
+extra_css:
+  - assets/cmdr.css
+
+nav:
+  - Home: index.md
+  - Quick start: quickstart.md
+  - API reference: api.md
+  - Patterns: patterns.md
+  - Experimental: experimental.md
+  - Performance: performance.md
+
+plugins:
+  - search
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - tables
+  - pymdownx.highlight
+  - pymdownx.superfences
+
+extra:
+  generator: false
+  social:
+    - icon: custom/github
+      link: https://github.com/carloslurquim/cmdr
+    - icon: custom/box
+      link: https://pypi.org/project/cmdr-registry/

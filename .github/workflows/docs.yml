@@ -6,7 +6,8 @@ on:
       - main
     paths:
       - "docs/**"
-      - "tools/build_docs.py"
+      - "mkdocs.yml"
+      - "overrides/**"
       - "pyproject.toml"
       - "uv.lock"
       - ".github/workflows/docs.yml"
@@ -38,7 +39,7 @@ jobs:
         run: uv sync --frozen --group dev
 
       - name: Build site
-        run: uv run python tools/build_docs.py
+        run: uv run mkdocs build --strict --site-dir site
 
       - name: Upload site
         uses: actions/upload-pages-artifact@v4

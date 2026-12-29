@@ -59,8 +59,11 @@ jobs:
       - name: Build distributions
         run: uv build
 
+      - name: Install dependencies
+        run: uv sync --frozen --group dev
+
       - name: Validate distributions
         run: uvx twine check dist/*
 
-      - name: Check generated docs
-        run: uv run python tools/build_docs.py
+      - name: Check docs build
+        run: uv run mkdocs build --strict --site-dir site
